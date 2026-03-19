@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JANSEVA · सरकारी प्रशासन पोर्टल</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Inter & Rajdhani -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- Main Styles -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <!-- Language Bar -->
+    <div class="lang-bar">
+        <span><i class="fas fa-globe"></i> भाषा / Language</span>
+        <select id="langSelect">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option>
+            <option value="te">తెలుగు</option>
+        </select>
+    </div>
+
+    <!-- Main App Wrapper -->
+    <div class="app-wrapper" id="appWrapper" style="display:none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-landmark" style="font-size:2rem; color:#335765;"></i>
+                <h2>जनसेवा ADMIN</h2>
+                <button class="collapse-btn" id="collapseBtn"><i class="fas fa-chevron-left"></i></button>
+            </div>
+            <nav class="nav-menu" id="navMenu"></nav>
+            <div class="sidebar-footer">
+                <i class="fas fa-shield-alt"></i> <span>2FA · v2.1</span>
+            </div>
+        </aside>
+
+        <!-- Main Panel -->
+        <main class="main-panel" id="mainPanel">
+            <div class="top-bar">
+                <h1 class="page-title" id="currentSectionTitle">Dashboard</h1>
+                <div class="admin-profile" id="adminProfileBtn">
+                    <i class="fas fa-user-cog"></i> 
+                    <span id="adminNameDisplay">Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+            <div id="contentArea"></div>
+            <div class="footer-note">JANSEVA – Smart Governance for Smart Citizens</div>
+        </main>
+    </div>
+
+    <!-- Auth Container -->
+    <div id="authContainer" class="auth-card" style="display:block; margin-top:30px;"></div>
+
+    <!-- Modal -->
+    <div id="genericModal" class="modal-overlay">
+        <div class="modal-content" id="modalContent">
+            <h2 style="color:#335765;">
+                <span id="modalTitle"></span>
+                <i class="fas fa-times" style="float:right;cursor:pointer;" id="closeModalBtn"></i>
+            </h2>
+            <div id="modalBody"></div>
+            <div id="modalActions" style="margin-top:24px; display:flex; gap:12px; justify-content:flex-end;"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript files in correct order -->
+<script src="{% static 'js/config.js' %}"></script>
+<script src="{% static 'js/data.js' %}"></script>
+<script src="{% static 'js/auth.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+<script src="{% static 'js/users.js' %}"></script>
+<script src="{% static 'js/kyc.js' %}"></script>
+<script src="{% static 'js/complaints.js' %}"></script>
+<script src="{% static 'js/payments.js' %}"></script>
+<script src="{% static 'js/slots.js' %}"></script>
+<script src="{% static 'js/certificates.js' %}"></script>
+<script src="{% static 'js/docs.js' %}"></script>
+<script src="{% static 'js/analytics.js' %}"></script>
+<script src="{% static 'js/system.js' %}"></script>
+<script src="{% static 'js/admin-docs.js' %}"></script>  <!-- Add this line -->
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
